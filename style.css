@@ -1,0 +1,1004 @@
+/* ===================================================================
+   TEMPAT KECIL — style.css
+   Sistem desain: palet berubah per suasana bab, tipografi literary,
+   animasi lembut (semua respek prefers-reduced-motion).
+=================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Literata:ital,wght@0,400;0,500;1,400&family=Work+Sans:wght@300;400;500&display=swap');
+
+:root {
+  /* --- Malam --- */
+  --void: #14110f;
+  --night: #1b2838;
+  --plum: #372a45;
+
+  /* --- Hangat --- */
+  --wood: #4a3a2a;
+  --parchment: #ece0c8;
+  --gold: #c9a24b;
+  --ember: #d97f3d;
+
+  /* --- Alam --- */
+  --moss: #5c7a52;
+  --leaf: #6f9463;
+  --sky: #6fa8c9;
+  --cloud: #f4f1e8;
+
+  /* --- Semantik (default: malam) --- */
+  --bg: var(--void);
+  --bg-soft: var(--night);
+  --text: var(--parchment);
+  --text-dim: #a89a82;
+  --accent: var(--gold);
+  --accent-soft: var(--ember);
+
+  /* --- Tipografi --- */
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Literata', serif;
+  --font-ui: 'Work Sans', sans-serif;
+
+  /* --- Spasi (basis 8px) --- */
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 32px;
+  --sp-6: 48px;
+  --sp-8: 64px;
+  --sp-12: 96px;
+
+  /* --- Motion --- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --dur-fast: 200ms;
+  --dur-med: 500ms;
+  --dur-slow: 1200ms;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: var(--font-ui);
+  cursor: pointer;
+}
+
+/* Fokus terlihat jelas untuk aksesibilitas */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+}
+
+/* ===================================================================
+   LAYOUT UTAMA
+=================================================================== */
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.chapter {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-4);
+  text-align: center;
+  background: var(--bg);
+  transition: background var(--dur-slow) var(--ease-out);
+}
+
+.chapter.active {
+  display: flex;
+}
+
+.chapter.fade-in {
+  animation: chapterFadeIn var(--dur-slow) var(--ease-out) both;
+}
+
+@keyframes chapterFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===================================================================
+   BAB 0 — LOADING
+=================================================================== */
+
+#bab-0 { background: var(--void); }
+
+.loading-book {
+  width: 72px;
+  height: 96px;
+  border: 2px solid var(--gold);
+  border-radius: 4px 10px 10px 4px;
+  position: relative;
+  opacity: 0;
+  animation: bookAppear 2s var(--ease-out) forwards;
+}
+
+@keyframes bookAppear {
+  0%   { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.loading-text {
+  margin-top: var(--sp-4);
+  font-family: var(--font-ui);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.progress-track {
+  width: 200px;
+  height: 2px;
+  background: rgba(255,255,255,0.1);
+  margin-top: var(--sp-3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+  transition: width 3s linear;
+}
+
+.dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dust span {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0;
+  animation: dustFloat 6s ease-in-out infinite;
+}
+
+@keyframes dustFloat {
+  0%   { opacity: 0; transform: translateY(0); }
+  20%  { opacity: 0.6; }
+  100% { opacity: 0; transform: translateY(-120px); }
+}
+
+/* ===================================================================
+   BAB 1 — GERBANG
+=================================================================== */
+
+#bab-1 {
+  background: linear-gradient(to bottom, var(--night) 0%, var(--void) 70%);
+  position: relative;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stars span {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--parchment);
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+.gate-lines {
+  max-width: 480px;
+  margin-bottom: var(--sp-6);
+}
+
+.gate-lines p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  line-height: 1.6;
+  margin: 0 0 var(--sp-2);
+  opacity: 0;
+  animation: lineIn var(--dur-slow) var(--ease-out) forwards;
+}
+
+.gate-lines p:nth-child(1) { animation-delay: 0.3s; }
+.gate-lines p:nth-child(2) { animation-delay: 1.4s; }
+.gate-lines p:nth-child(3) { animation-delay: 2.5s; }
+
+@keyframes lineIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.door-wrap {
+  opacity: 0;
+  animation: lineIn var(--dur-slow) var(--ease-out) forwards;
+  animation-delay: 3.6s;
+}
+
+.door {
+  width: 90px;
+  height: 140px;
+  background: linear-gradient(135deg, var(--wood), #33261a);
+  border: 2px solid var(--gold);
+  border-radius: 45px 45px 4px 4px;
+  margin: 0 auto;
+  position: relative;
+  transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-slow) var(--ease-out);
+}
+
+.door::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.door-wrap.open .door {
+  transform: perspective(600px) rotateY(-75deg);
+  opacity: 0.3;
+}
+
+.door-hint {
+  margin-top: var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+}
+
+/* ===================================================================
+   BAB 2 — RUANG MASUK
+=================================================================== */
+
+#bab-2 {
+  background: radial-gradient(circle at 30% 40%, #3a2a1a, var(--void) 75%);
+}
+
+.room-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  margin-bottom: var(--sp-4);
+  color: var(--parchment);
+}
+
+.room-objects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(80px, 1fr));
+  gap: var(--sp-3);
+  max-width: 420px;
+  margin-bottom: var(--sp-4);
+}
+
+.room-object {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,162,75,0.3);
+  border-radius: 12px;
+  padding: var(--sp-3) var(--sp-2);
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 1.6rem;
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast);
+}
+
+.room-object:hover,
+.room-object:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.room-object span.label {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+}
+
+.room-message {
+  min-height: 48px;
+  max-width: 420px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--gold);
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+
+.room-message.show { opacity: 1; }
+
+.continue-btn {
+  margin-top: var(--sp-4);
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all var(--dur-med) var(--ease-out);
+}
+
+.continue-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.continue-btn:hover { background: var(--gold); color: var(--void); }
+
+/* ===================================================================
+   BAB 3 — BUKU (transisi)
+=================================================================== */
+
+#bab-3 { background: var(--void); cursor: pointer; }
+
+.book-3d {
+  width: 140px;
+  height: 190px;
+  background: linear-gradient(135deg, var(--wood), #2a1f14);
+  border: 2px solid var(--gold);
+  border-radius: 4px 14px 14px 4px;
+  position: relative;
+  transition: transform 1.4s var(--ease-in-out, ease);
+}
+
+#bab-3.opening .book-3d {
+  transform: scale(2.4) rotateX(15deg);
+  opacity: 0;
+  transition: transform 1.4s var(--ease-out), opacity 1.4s var(--ease-out);
+}
+
+.book-hint {
+  margin-top: var(--sp-3);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+/* ===================================================================
+   BAB 4 — PROLOG
+=================================================================== */
+
+#bab-4 {
+  background: var(--night);
+  align-items: flex-start;
+  justify-content: flex-start;
+  overflow-y: auto;
+  padding: var(--sp-8) var(--sp-4);
+}
+
+.prolog-wrap {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.prolog-wrap h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  margin-bottom: var(--sp-4);
+  color: var(--gold);
+}
+
+.prolog-wrap p {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 2.4vw, 1.1rem);
+  line-height: 1.85;
+  color: var(--text);
+  margin: 0 0 var(--sp-3);
+  opacity: 0;
+  animation: lineIn var(--dur-slow) var(--ease-out) forwards;
+}
+
+.next-chapter-btn {
+  margin-top: var(--sp-4);
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: 999px;
+  opacity: 0;
+  animation: lineIn var(--dur-slow) var(--ease-out) forwards;
+}
+
+.next-chapter-btn:hover { background: var(--gold); color: var(--void); }
+
+/* ===================================================================
+   BAB 5 — TARIK NAPAS
+=================================================================== */
+
+#bab-5 { background: var(--plum); }
+
+.breathe-intro {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  margin-bottom: var(--sp-6);
+  color: var(--parchment);
+}
+
+.breathe-circle-wrap {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.breathe-circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,162,75,0.5), transparent 70%);
+  border: 1px solid var(--gold);
+  transition: transform 4s ease-in-out;
+}
+
+.breathe-circle.in   { transform: scale(1.8); transition-duration: 4s; }
+.breathe-circle.hold { transform: scale(1.8); transition-duration: 3s; }
+.breathe-circle.out  { transform: scale(1);   transition-duration: 5s; }
+
+.breathe-label {
+  position: absolute;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--parchment);
+  text-transform: uppercase;
+}
+
+.breathe-start-btn,
+.breathe-after {
+  margin-top: var(--sp-6);
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: 999px;
+}
+
+.breathe-after-text {
+  max-width: 420px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  margin-top: var(--sp-6);
+  opacity: 0;
+  color: var(--gold);
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.breathe-after-text.show { opacity: 1; }
+
+/* ===================================================================
+   BAB 6 — LANGIT SENJA
+=================================================================== */
+
+#bab-6 {
+  background: linear-gradient(to bottom, #d97f3d 0%, #6a3a5c 55%, var(--night) 100%);
+  align-items: flex-start;
+  overflow-y: auto;
+  padding: var(--sp-8) var(--sp-4);
+}
+
+.sunset-wrap {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.sunset-wrap p {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 2.4vw, 1.1rem);
+  line-height: 1.85;
+  color: var(--void);
+  margin: 0 0 var(--sp-3);
+  opacity: 0;
+  animation: lineIn var(--dur-slow) var(--ease-out) forwards;
+}
+
+.sunset-wrap .next-chapter-btn {
+  color: var(--void);
+  border-color: var(--void);
+}
+
+/* ===================================================================
+   BAB 7 — TAMAN
+=================================================================== */
+
+#bab-7 { background: linear-gradient(to bottom, #2c3b2a, var(--void)); }
+
+.garden-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  max-width: 420px;
+  margin: var(--sp-3) 0;
+}
+
+.flower-btn {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: none;
+  background: radial-gradient(circle, var(--leaf), var(--moss));
+  font-size: 1rem;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast);
+}
+
+.flower-btn.picked { opacity: 0.35; transform: scale(0.85); }
+.flower-btn:hover { transform: scale(1.15); }
+
+.garden-message {
+  min-height: 50px;
+  max-width: 420px;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--gold);
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+
+.garden-message.show { opacity: 1; }
+
+/* ===================================================================
+   BAB 8 — POHON HARAPAN
+=================================================================== */
+
+#bab-8 { background: linear-gradient(to bottom, #3a2e1e, var(--void)); }
+
+.leaves-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  max-width: 380px;
+  margin: var(--sp-3) 0;
+}
+
+.leaf-btn {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 0 60% 0 60%;
+  border: none;
+  background: var(--ember);
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast);
+}
+
+.leaf-btn.picked { opacity: 0.3; transform: rotate(20deg) scale(0.8); }
+.leaf-btn:hover { transform: translateY(-4px); }
+
+/* ===================================================================
+   BAB 9 — KUNANG-KUNANG
+=================================================================== */
+
+#bab-9 { background: var(--void); position: relative; overflow: hidden; }
+
+.firefly {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px 3px rgba(201,162,75,0.8);
+  border: none;
+  animation: fireflyFloat 4s ease-in-out infinite;
+}
+
+.firefly.caught { opacity: 0; pointer-events: none; }
+
+@keyframes fireflyFloat {
+  0%, 100% { transform: translate(0,0); }
+  50% { transform: translate(10px, -14px); }
+}
+
+.firefly-counter {
+  position: absolute;
+  bottom: var(--sp-4);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+}
+
+.firefly-after {
+  position: absolute;
+  max-width: 420px;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--gold);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.firefly-after.show { opacity: 1; }
+
+/* ===================================================================
+   BAB 10 — RAK BUKU
+=================================================================== */
+
+#bab-10 { background: linear-gradient(to bottom, #2a2018, var(--void)); }
+
+.shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  max-width: 380px;
+  margin: var(--sp-3) 0;
+}
+
+.book-btn {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border: 1px solid var(--gold);
+  border-radius: 2px 6px 6px 2px;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast);
+}
+
+.book-btn.picked { opacity: 0.35; transform: translateY(-6px); }
+.book-btn:hover { transform: translateY(-4px); }
+
+/* ===================================================================
+   BAB 11 — STICKY NOTES
+=================================================================== */
+
+#bab-11 { background: linear-gradient(to bottom, #362a1c, var(--void)); }
+
+.sticky-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 380px;
+  margin: var(--sp-3) 0;
+}
+
+.sticky-btn {
+  aspect-ratio: 1;
+  background: var(--gold);
+  border: none;
+  border-radius: 2px;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast);
+}
+
+.sticky-btn.picked { opacity: 0.25; transform: rotate(-6deg) scale(0.85); }
+.sticky-btn:hover { transform: rotate(-3deg) scale(1.08); }
+
+/* ===================================================================
+   BAB 13 — HUTAN MALAM
+=================================================================== */
+
+#bab-13 { background: radial-gradient(circle at 50% 80%, #2a3a2a, var(--void) 80%); }
+
+.lampion-row { display: flex; gap: var(--sp-3); margin: var(--sp-4) 0; }
+
+.lampion {
+  width: 28px; height: 36px;
+  background: rgba(217,127,61,0.3);
+  border: 1px solid var(--ember);
+  border-radius: 50% 50% 40% 40%;
+  transition: background var(--dur-med), box-shadow var(--dur-med);
+}
+
+.lampion.lit {
+  background: var(--ember);
+  box-shadow: 0 0 16px 4px rgba(217,127,61,0.7);
+}
+
+/* ===================================================================
+   BAB 14 — LANGIT (KONSTELASI)
+=================================================================== */
+
+#bab-14 { background: var(--void); position: relative; overflow: hidden; }
+
+.constellation-star {
+  position: absolute;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  border: none;
+  transition: background var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.constellation-star.lit {
+  background: var(--gold);
+  box-shadow: 0 0 10px 3px rgba(201,162,75,0.8);
+}
+
+.constellation-result {
+  position: absolute;
+  bottom: 20%;
+  max-width: 380px;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--gold);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.constellation-result.show { opacity: 1; }
+
+/* ===================================================================
+   BAB 17 — SURAT
+=================================================================== */
+
+#bab-17 { background: var(--wood); }
+
+.envelope {
+  width: 140px;
+  height: 96px;
+  background: var(--parchment);
+  border: 2px solid var(--gold);
+  position: relative;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.envelope::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 49%, rgba(0,0,0,0.15) 50%, transparent 51%),
+              linear-gradient(-135deg, transparent 49%, rgba(0,0,0,0.15) 50%, transparent 51%);
+}
+
+.letter-body {
+  display: none;
+  max-width: 620px;
+  max-height: 70vh;
+  overflow-y: auto;
+  text-align: left;
+  background: var(--parchment);
+  color: #2a2016;
+  padding: var(--sp-4);
+  border-radius: 4px;
+}
+
+.letter-body.show { display: block; }
+
+.letter-body p {
+  font-family: var(--font-body);
+  line-height: 1.85;
+  margin: 0 0 var(--sp-3);
+}
+
+.letter-body .salam { font-family: var(--font-display); font-style: italic; font-size: 1.1rem; }
+
+/* ===================================================================
+   BAB 20 — PERTANYAAN
+=================================================================== */
+
+#bab-20 { background: var(--plum); }
+
+.question-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  max-width: 480px;
+  margin-bottom: var(--sp-6);
+}
+
+.question-options { display: flex; gap: var(--sp-3); flex-wrap: wrap; justify-content: center; }
+
+.question-options button {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: 999px;
+  font-family: var(--font-ui);
+}
+
+.question-options button:hover { background: var(--gold); color: var(--void); }
+
+.question-response {
+  margin-top: var(--sp-4);
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--gold);
+  max-width: 420px;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.question-response.show { opacity: 1; }
+
+/* ===================================================================
+   BAB 21 — PENUTUP
+=================================================================== */
+
+#bab-21 { background: var(--void); }
+
+.closing-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  max-width: 420px;
+  font-size: 1.1rem;
+}
+
+/* ===================================================================
+   BAB 22 — CREDITS
+=================================================================== */
+
+#bab-22 { background: var(--void); }
+
+.credits-line { font-family: var(--font-display); font-style: italic; font-size: 1.3rem; margin-bottom: var(--sp-2); }
+.credits-sub { font-family: var(--font-ui); font-size: 0.85rem; color: var(--text-dim); }
+
+/* ===================================================================
+   EASTER EGGS
+=================================================================== */
+
+/* Meteor di Bab 1 */
+.meteor-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #fff;
+  border-radius: 50%;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+}
+
+.meteor {
+  position: absolute;
+  width: 2px;
+  height: 60px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.9), transparent);
+  border-radius: 2px;
+  pointer-events: none;
+  animation: meteorFall 900ms ease-in forwards;
+  transform-origin: top;
+}
+
+@keyframes meteorFall {
+  0%   { opacity: 0; transform: translate(0,0) rotate(35deg) scaleY(0.3); }
+  15%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(90px, 160px) rotate(35deg) scaleY(1); }
+}
+
+.egg-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%) translateY(12px);
+  max-width: min(360px, 86vw);
+  background: rgba(20,17,15,0.92);
+  border: 1px solid var(--gold);
+  color: var(--parchment);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
+  z-index: 60;
+  text-align: left;
+}
+
+.egg-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Kucing diam di Bab 2 */
+.room-object[data-object="kucing"].idle-move {
+  animation: kucingGeser 1.2s var(--ease-out) forwards;
+}
+
+@keyframes kucingGeser {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(-10px) scale(1.05); }
+  100% { transform: translateX(0); }
+}
+
+/* Taman penuh di Bab 7 */
+#bab-7.garden-full {
+  background: linear-gradient(to bottom, #3f6b3a, #1c2e1a);
+  transition: background 1.2s var(--ease-out);
+}
+
+/* Surat bonus di Bab 9 */
+.bonus-letter-btn {
+  margin-top: var(--sp-3);
+  background: transparent;
+  border: 1px dashed var(--gold);
+  color: var(--gold);
+  font-size: 0.75rem;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: 999px;
+  display: none;
+}
+
+.bonus-letter-btn.show { display: inline-block; }
+
+.bonus-letter-text {
+  position: absolute;
+  bottom: 110px;
+  max-width: min(420px, 86vw);
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--gold);
+  font-size: 0.95rem;
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+
+.bonus-letter-text.show { opacity: 1; }
+
+/* ===================================================================
+   RESPONSIVE
+=================================================================== */
+
+@media (max-width: 380px) {
+  .room-objects { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ===================================================================
+   REDUCED MOTION
+=================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

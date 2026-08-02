@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tempat Kecil yang Kubangun Untukmu</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<button id="music-toggle" aria-pressed="false"
+  style="position:fixed;top:16px;right:16px;z-index:50;background:transparent;border:1px solid rgba(255,255,255,0.25);color:#ece0c8;font-size:0.7rem;padding:6px 12px;border-radius:999px;">
+  ♪ musik off
+</button>
+
+<div id="egg-toast" class="egg-toast" aria-live="polite"></div>
+
+<div id="app">
+
+  <!-- BAB 0 — LOADING -->
+  <section id="bab-0" class="chapter active" tabindex="-1">
+    <div class="dust"></div>
+    <div class="loading-book"></div>
+    <p class="loading-text">membuka tempat ini untukmu</p>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+  </section>
+
+  <!-- BAB 1 — GERBANG -->
+  <section id="bab-1" class="chapter" tabindex="-1">
+    <div class="stars"></div>
+    <div class="gate-lines">
+      <p>Selamat datang.</p>
+      <p>Tidak banyak orang mengetahui tempat ini.</p>
+      <p>Hari ini, tempat ini kubuka khusus untukmu.</p>
+    </div>
+    <div class="door-wrap" role="button" tabindex="0" aria-label="Buka pintu untuk masuk">
+      <div class="door"></div>
+      <p class="door-hint">ketuk pintu untuk masuk</p>
+    </div>
+  </section>
+
+  <!-- BAB 2 — RUANG MASUK -->
+  <section id="bab-2" class="chapter" tabindex="-1">
+    <h2 class="room-title">Ruang Masuk</h2>
+    <div class="room-objects">
+      <button class="room-object" data-object="kucing" aria-label="Kucing tidur">
+        🐈 <span class="label">kucing</span>
+      </button>
+      <button class="room-object" data-object="kopi" aria-label="Secangkir kopi">
+        ☕ <span class="label">kopi</span>
+      </button>
+      <button class="room-object" data-object="lilin" aria-label="Lilin menyala">
+        🕯️ <span class="label">lilin</span>
+      </button>
+      <button class="room-object" data-object="jam" aria-label="Jam tua">
+        🕰️ <span class="label">jam</span>
+      </button>
+      <button class="room-object" data-object="jendela" aria-label="Jendela">
+        🪟 <span class="label">jendela</span>
+      </button>
+      <button class="room-object" data-object="rakBuku" aria-label="Rak buku">
+        📚 <span class="label">rak buku</span>
+      </button>
+    </div>
+    <p class="room-message" aria-live="polite"></p>
+    <button class="continue-btn">lanjutkan</button>
+  </section>
+
+  <!-- BAB 3 — BUKU -->
+  <section id="bab-3" class="chapter" tabindex="-1">
+    <div class="book-3d"></div>
+    <p class="book-hint">ketuk buku untuk membukanya</p>
+  </section>
+
+  <!-- BAB 4 — PROLOG -->
+  <section id="bab-4" class="chapter" tabindex="-1">
+    <div class="prolog-wrap">
+      <h2></h2>
+      <button class="next-chapter-btn">lanjut ke bab berikutnya</button>
+    </div>
+  </section>
+
+  <!-- BAB 5 — TARIK NAPAS -->
+  <section id="bab-5" class="chapter" tabindex="-1">
+    <p class="breathe-intro">Sebelum lanjut, mari berhenti sebentar.</p>
+    <div class="breathe-circle-wrap">
+      <div class="breathe-circle"></div>
+      <span class="breathe-label"></span>
+    </div>
+    <button class="breathe-start-btn">mulai</button>
+    <p class="breathe-after-text"></p>
+    <button class="breathe-after" style="display:none;">lanjutkan</button>
+  </section>
+
+  <!-- BAB 6 — LANGIT SENJA -->
+  <section id="bab-6" class="chapter" tabindex="-1">
+    <div class="sunset-wrap">
+      <button class="next-chapter-btn" style="float:right;">lanjut</button>
+      <div style="clear:both;"></div>
+    </div>
+  </section>
+
+  <!-- BAB 7 — TAMAN -->
+  <section id="bab-7" class="chapter" tabindex="-1">
+    <h2 class="room-title">Taman</h2>
+    <p class="book-hint">sentuh bunga-bunga ini, satu per satu</p>
+    <div class="garden-grid"></div>
+    <p class="garden-message" aria-live="polite"></p>
+    <button class="continue-btn">lanjutkan</button>
+  </section>
+
+  <!-- BAB 8 — POHON HARAPAN -->
+  <section id="bab-8" class="chapter" tabindex="-1">
+    <h2 class="room-title">Pohon Harapan</h2>
+    <p class="book-hint">sentuh daun yang jatuh</p>
+    <div class="leaves-grid"></div>
+    <p class="garden-message" aria-live="polite"></p>
+    <button class="continue-btn">lanjutkan</button>
+  </section>
+
+  <!-- BAB 9 — KUNANG-KUNANG -->
+  <section id="bab-9" class="chapter" tabindex="-1">
+    <p class="firefly-counter">0 / 10 tertangkap</p>
+    <p class="firefly-after" style="top:35%;"></p>
+    <p class="bonus-letter-text" aria-live="polite"></p>
+    <button class="bonus-letter-btn">buka surat tambahan</button>
+    <button class="continue-btn" style="position:absolute; bottom:60px;">lanjutkan</button>
+  </section>
+
+  <!-- BAB 10 — RAK BUKU -->
+  <section id="bab-10" class="chapter" tabindex="-1">
+    <h2 class="room-title">Rak Buku</h2>
+    <p class="book-hint">sentuh buku-buku ini, satu per satu</p>
+    <div class="shelf-grid"></div>
+    <p class="garden-message" aria-live="polite"></p>
+    <button class="continue-btn">lanjutkan</button>
+  </section>
+
+  <!-- BAB 11 — STICKY NOTES -->
+  <section id="bab-11" class="chapter" tabindex="-1">
+    <h2 class="room-title">Hal-hal Kecil Tentangmu</h2>
+    <p class="book-hint">sentuh setiap catatan</p>
+    <div class="sticky-grid"></div>
+    <p class="garden-message" aria-live="polite"></p>
+    <button class="continue-btn">lanjutkan</button>
+  </section>
+
+  <!-- BAB 12 -->
+  <section id="bab-12" class="chapter" tabindex="-1">
+    <div class="prolog-wrap">
+      <div></div>
+      <button class="next-chapter-btn">lanjut</button>
+    </div>
+  </section>
+
+  <!-- BAB 13 — HUTAN MALAM -->
+  <section id="bab-13" class="chapter" tabindex="-1">
+    <div class="prolog-wrap" style="text-align:center;"></div>
+    <div class="lampion-row"></div>
+    <button class="continue-btn show" style="margin-top:24px;">lanjutkan</button>
+  </section>
+
+  <!-- BAB 14 — LANGIT -->
+  <section id="bab-14" class="chapter" tabindex="-1">
+    <p class="book-hint" style="position:absolute; top:40px;">sentuh bintang-bintang untuk membentuk rasi</p>
+    <p class="constellation-result"></p>
+    <button class="continue-btn" style="position:absolute; bottom:60px;">lanjutkan</button>
+  </section>
+
+  <!-- BAB 15 -->
+  <section id="bab-15" class="chapter" tabindex="-1">
+    <div class="prolog-wrap">
+      <div></div>
+      <button class="next-chapter-btn">lanjut</button>
+    </div>
+  </section>
+
+  <!-- BAB 16 — PIANO -->
+  <section id="bab-16" class="chapter" tabindex="-1">
+    <h2 class="room-title">Piano</h2>
+    <p class="book-hint">sentuh setiap tuts</p>
+    <div class="room-objects" style="grid-template-columns:repeat(4,1fr); max-width:340px;"></div>
+    <p class="garden-message" aria-live="polite"></p>
+    <button class="continue-btn">lanjutkan</button>
+  </section>
+
+  <!-- BAB 17 — SURAT -->
+  <section id="bab-17" class="chapter" tabindex="-1">
+    <div class="envelope"></div>
+    <p class="book-hint">ketuk amplop untuk membukanya</p>
+    <div class="letter-body">
+      <p class="salam"></p>
+      <div class="letter-paragraphs"></div>
+      <p class="penutup"></p>
+      <button class="next-chapter-btn">lanjut</button>
+    </div>
+  </section>
+
+  <!-- BAB 18 -->
+  <section id="bab-18" class="chapter" tabindex="-1">
+    <div class="gate-lines"></div>
+    <button class="continue-btn show" style="margin-top:24px;">lanjutkan</button>
+  </section>
+
+  <!-- BAB 19 -->
+  <section id="bab-19" class="chapter" tabindex="-1">
+    <div class="prolog-wrap">
+      <div></div>
+      <button class="next-chapter-btn">lanjut</button>
+    </div>
+  </section>
+
+  <!-- BAB 20 — PERTANYAAN -->
+  <section id="bab-20" class="chapter" tabindex="-1">
+    <p class="question-text"></p>
+    <div class="question-options"></div>
+    <p class="question-response" aria-live="polite"></p>
+    <button class="continue-btn" style="margin-top:24px;">lanjutkan</button>
+  </section>
+
+  <!-- BAB 21 — PENUTUP -->
+  <section id="bab-21" class="chapter" tabindex="-1">
+    <p class="closing-text"></p>
+    <button class="continue-btn show" style="margin-top:24px;">lanjutkan</button>
+  </section>
+
+  <!-- BAB 22 — CREDITS -->
+  <section id="bab-22" class="chapter" tabindex="-1">
+    <p class="credits-line"></p>
+    <p class="credits-sub"></p>
+  </section>
+
+</div>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
